@@ -1,4 +1,4 @@
-# emphasis 1.1.0.9000
+# emphasis 1.2.0
 
 
 * The M-step puts its start inside the parameter box and clamps the optimum
