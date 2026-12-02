@@ -63,7 +63,7 @@ window.MathJax = {
 <tbody>
 <tr>
 <td>Status</td>
-<td>complete for the reference and two rules (<code>ref</code>, <code>proj</code>, <code>mcfix</code>; 320 trees each, emphasis <code>b21083f</code>); the <code>rel</code> and <code>mc</code> arms, cancelled on 8 November to give V7 the cluster, are to be rerun; the first pass on <code>182055b</code> (852 of 960 runs, rule 2 unreadable) is archived under <code>results/V3-182055b</code></td>
+<td>complete, all five arms (<code>ref</code>, <code>proj</code>, <code>mcfix</code>, <code>rel</code>, <code>mc</code>; 320 trees each, emphasis <code>b21083f</code>; <code>rel</code> and <code>mc</code> rerun 26 Nov–2 Dec after their cancellation on 8 November); the first pass on <code>182055b</code> is archived under <code>results/V3-182055b</code></td>
 </tr>
 <tr>
 <td>Series</td>
@@ -193,6 +193,7 @@ window.MathJax = {
 <p><strong>Rule 2 is not read.</strong> With <code>cond = "surface"</code>, <code>estimate_rates()</code> runs the conditioned fit in segments of 25 iterations and returns the last segment's trace as <code>details$mcem</code>; the full trace is in <code>conditioning</code>. <code>sim/V3.R</code> took the last 200 rows of <code>details$mcem</code>, so the reference mean and sd recorded are over at most 26 iterates (26 on 294 of 319 references). Reading the rule needs the references rerun with the full trace kept.</p>
 <p><strong>Rule 3</strong>, on the recorded reference mean: passes on 7 pairs (<code>d</code>, <code>edc</code>, <code>nd</code> at 0.10; <code>cr</code>, <code>d</code>, <code>edc</code>, <code>nk</code> at 0.40), fails on 11 (<code>cr</code>, <code>dd</code>, <code>ed</code>, <code>k</code>, <code>ned</code>, <code>nedc</code>, <code>nk</code> at 0.10; <code>dd</code>, <code>ed</code>, <code>nd</code>, <code>nedc</code> at 0.40), not read on 2 (<code>k</code> 0.40: a reference missing; <code>ned</code> 0.40: four references cut under 100 iterations). The coefficients at the edge are mostly extinction ones (<span class="math inline">\(\gamma_0\)</span>, <span class="math inline">\(\gamma_N\)</span>, <span class="math inline">\(\gamma_{ED}\)</span>).</p>
 <p>These first-pass results are for <code>rel_change</code> and <code>mc_error</code> on <code>182055b</code>; the rerun adds <code>projected</code>, the package default since 2026-11-01, and reads the reference on the whole trace.</p>
+<p><strong>The <code>rel</code> and <code>mc</code> arms (read 2 December).</strong> Stopping by itself: <code>rel_change</code> every <code>cr</code> fit, 15 of 20 <code>dd</code>, 49 of 280 lineage-level fits; <code>mc_error</code> with draws grown to 2400: 19 of 20 <code>cr</code>, 17 of 20 <code>dd</code>, 56 of 280 lineage-level, with 79 lineage-level fits on the 22-hour clock. Speciation coefficients within 2% of the box span of the reference (models of 10, at turnover 0.10 / 0.40): <code>projected</code> 7 / 1, <code>mc_error</code> with fixed draws 5 / 2, <code>rel_change</code> 4 / 1, <code>mc_error</code> with growing draws 7 / 6. <code>rel_change</code> stops <code>cr</code> after a median 4.5 iterations, before the estimate settles. Median hours per lineage-level fit: <code>projected</code> 0.4–6.6, <code>rel_change</code> 0.3–7.0, <code>mc_error</code> 2.2–22. Tables: <code>results/V3/rule1.csv</code>, <code>rule2.csv</code>.</p>
 
 </article>
 </main>
