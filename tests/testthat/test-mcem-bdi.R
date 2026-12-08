@@ -89,6 +89,7 @@ test_that("the default tol of .mcem_bdi is 1e-2", {
 })
 
 test_that("boxes [0,3], [0,30] and [0,300] give estimates within tolerance of each other (H21_widebox)", {
+  skip_on_cran()
   fit_box <- function(ub) {
     set.seed(21)
     estimate_rates(brts12, model = "cr", method = "mcem",
@@ -173,6 +174,7 @@ test_that("an M-step that returns its start unchanged does not count toward pati
 })
 
 test_that("non-finite draws and both rejection channels are recorded from the E-step", {
+  skip_on_cran()
   # .augment_tree_bdi drops non-finite draws before returning, so the trace
   # has to read its counts rather than recount the filtered vector.  The
   # H11 part-D configuration drops 50-100 of 200 draws per E-step.
@@ -230,6 +232,7 @@ test_that("non-finite draws and both rejection channels are recorded from the E-
 })
 
 test_that("the H11 part D configuration does not report convergence through zero-delta iterations", {
+  skip_on_cran()
   lb <- c(0.01, -1, 0.001, 0); ub <- c(5, 0, 2, 0)
   set.seed(11)
   # a stress configuration: the mean field may not converge in its 20 sweeps

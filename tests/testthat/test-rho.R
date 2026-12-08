@@ -214,6 +214,7 @@ test_that("the fallback still fires, unconditionally, for what is out of scope",
 
 
 test_that("a cr fit at rho = 0.5 lands on the rho = 0.5 MLE (H2 gate)", {
+  skip_on_cran()
   m1  <- nee_mle(1.0, brts16)
   m05 <- nee_mle(0.5, brts16)
   # The two surfaces this tree admits: lambda 0.4697 at rho = 1, 0.6872 at 0.5.

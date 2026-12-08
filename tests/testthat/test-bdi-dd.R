@@ -34,6 +34,7 @@ cr_bin <- c(0L, 0L, 0L)
 dd_pars <- function(l0, m0, K) c(l0, -(l0 - m0) / K, m0, 0)
 
 test_that("BDI dd fhat matches DDD::dd_loglik up to a theta-independent constant (H10)", {
+  skip_on_cran()
   skip_if_not_installed("DDD")
   grid <- expand.grid(K = c(20, 50, 1e4),
                       i = 1:3, stringsAsFactors = FALSE)

@@ -160,6 +160,7 @@ test_that("the extinction integral diverges at tp only at rho = 1", {
 # ---------------------------------------------------------------------------
 
 test_that("cr: zero-variance weights and fhat = the closed form, every link, every rho", {
+  skip_on_cran()
   # The gate that holds today for links 0 and 1 at rho = 1 (test-bdi-cr.R,
   # dev/validation/R/00-selfcheck.R assertions c1/c1b) must hold at rho < 1
   # as well.
@@ -266,6 +267,7 @@ test_that("rho < 1 removes the survivor rejection channel entirely", {
 # ---------------------------------------------------------------------------
 
 test_that("the mean-field iteration converges for linear and exponential dd, rho included", {
+  skip_on_cran()
   bt <- sort(brts_dd20[1] - brts_dd20[-1]); tp <- brts_dd20[1]
   for (rho in c(1, 0.9, 0.5, 0.2)) {
     for (K in c(20, 50, 1e4)) {
@@ -302,6 +304,7 @@ test_that("the sweep budget is what small rho needs, not what rho = 1 needs", {
 })
 
 test_that("dd at rho = 1 on the linear link still matches DDD::dd_loglik", {
+  skip_on_cran()
   # The existing gate, re-run here: the widening must not move it.
   skip_if_not_installed("DDD")
   dd_pars <- function(l0, m0, K) c(l0, -(l0 - m0) / K, m0, 0)
@@ -322,6 +325,7 @@ test_that("dd at rho = 1 on the linear link still matches DDD::dd_loglik", {
 })
 
 test_that("dd at rho < 1 draws unsampled lineages and keeps a usable ESS", {
+  skip_on_cran()
   # No DDD reference exists at rho < 1 (dd_loglik takes missnumspec, a fixed
   # count, not a Bernoulli fraction), so this pins behaviour rather than a
   # likelihood value: the draws carry unsampled extant lineages, the weights
